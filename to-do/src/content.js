@@ -1,33 +1,21 @@
-import React, { useState } from 'react'
+import React from 'react'
+import { RiDeleteBin4Fill } from "react-icons/ri";
 
-const Content = ()=>{
-    const[tasks,setTasks] = useState(
-        [
-            {id:1,checked:true,item:"Read tow Books"},
-            {id:2,checked:false,item:"Pratice coding"},
-            {id:3,checked:false,item:"Update the git hub"}
-
-        ]
-    );
-    return(
-        <>
+const Content = ({ tasks = [], handleChange, deleteTask }) => {
+    return (
         <div className='content'>
             <h2>Here is Your daily tasks</h2>
             <h2>My tasks</h2>
             <ul className='tasks'>
                 {tasks.map((task) => (
-                    <li className= {`task ${task.checked ? 'completed': 'not-completed'}`} key={task.id}>
-                        <input type='checkbox' checked={task.checked}>
-                        </input>
+                    <li className={`task ${task.checked ? 'completed': 'not-completed'}`} key={task.id}>
+                        <input type='checkbox' checked={task.checked} onChange={() => handleChange(task.id)} />
                         <label>{task.item}</label>
-
+                        <RiDeleteBin4Fill className='delete' tabIndex="0" onClick={() => deleteTask(task.id)} />
                     </li>
                 ))}
-
             </ul>
-
         </div>
-        </>
     )
 }
 

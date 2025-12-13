@@ -73,3 +73,22 @@
 
   height: auto;
 }
+.delete{
+
+  justify-content: end;
+  width: 40px;
+}
+
+.additem{
+  height: 30px;
+  width: 100px;
+  border:2px solid black;
+
+}
+.addbut{
+  height: 30px;
+  width: 100px;
+  
+  background-color: #4CAF50;
+  color: #eee;
+}
